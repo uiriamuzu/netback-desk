@@ -17,7 +17,7 @@ Since the 6 December final status, the desk was strengthened for judging:
 
 ### Still to do by hand (owner)
 
-1. Watch the two demo videos, saved outside the repo in `Videos/fair-exit/` (desk: 2:38, Pocket: 1:58), then upload them (for example to YouTube, unlisted). The narration is a synthetic voice with burned-in captions; the transcripts are next to the videos if you would rather re-voice them.
+1. Watch the demo videos, saved outside the repo in `Videos/fair-exit/`, then upload them (for example to YouTube, unlisted). Desk: `fair-exit-desk-demo.mp4` (2:38). Pocket: use `fair-exit-pocket-phone-demo.mp4` (2:12). It opens with your own phone recording: Solflare sign-in over Mobile Wallet Adapter, the exit check, the live auction and Settings on devnet. Then come the emulator scenes for a funded wallet's exit check, the exit report, and the devnet claim and sealed bid, each labelled "Emulator". The Solflare account setup, which showed your Google email, is cut out. The older emulator-only `fair-exit-pocket-demo.mp4` (1:58) is still there as a fallback. The narration is a synthetic voice with burned-in captions; transcripts are next to the videos.
 2. Submit both entries: the desk with [SUBMISSION.md](SUBMISSION.md), and Pocket with its own SUBMISSION.md, adding the video links.
 3. Reveal and clear the live lot after 16 Dec 2026 21:44 UTC, or open a new one. It has 4 of 22 bidders: the Node check plus three emulator wallets from the app test. The emulator bids' reveal salts live only on that emulator, so reveal them from there, or let them stay unrevealed.
 
