@@ -2,6 +2,8 @@
 
 **Price a large Solana token sale against real pool depth, then sell it through a guarded sealed-bid auction that settles with a verifiable certificate.**
 
+Demo video: https://vimeo.com/1255404037
+
 **Hosted desk:** https://uiriamuzu.github.io/netback-desk/ — see what a $100k or $1M sale of 15 long-tail Solana tokens loses right now (refreshed every six hours from CoinGecko onchain data and Jupiter), open each token's full pricing audit trail, browse a settled devnet auction, and join the live demo auction with free test USDC.
 
 **Source:** https://github.com/uiriamuzu/netback-desk
