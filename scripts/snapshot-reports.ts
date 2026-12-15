@@ -20,6 +20,7 @@ const cg = async (p: string) => {
 const WATCHLIST = [
   "bonk", "dogwifcoin", "fartcoin", "book-of-meme", "moo-deng",
   "popcat", "cat-in-a-dogs-world", "peanut-the-squirrel", "gigachad-2",
+  "seeker", // SKR, the Solana Mobile token, so Seeker holders get a full exit report
 ];
 const ANSEM = { mint: "9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump", symbol: "ANSEM", name: "ANSEM" };
 const STABLE_OR_MAJOR = new Set([
