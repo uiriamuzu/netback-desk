@@ -10,11 +10,11 @@
    Keep the terminal. You need these lines from its output: `Keeper update … pool <POOL> mint <MINT>`, the `create`, `pause`, `resume`, `clear` and `settle` explorer links, and `Verify in the desk http://localhost:3000/certificate/<LOT>`. If the public RPC prints many `429` retry lines, you can set `DEVNET_RPC_URL` to a devnet RPC of your own for cleaner output. Then fund the judge wallet at https://faucet.solana.com, because a private RPC may not serve airdrops.
 3. In a second terminal run `pnpm web` (needed for the devnet seller flow and the certificate). The hosted desk already shows a fresh mainnet snapshot, so `pnpm api` is optional.
 4. Open these browser tabs in order:
-   1. https://uiriamuzu.github.io/fair-exit-desk/cases/
-   2. https://uiriamuzu.github.io/fair-exit-desk/ (the hosted desk opens the latest ANSEM report)
+   1. https://uiriamuzu.github.io/netback-desk/cases/
+   2. https://uiriamuzu.github.io/netback-desk/ (the hosted desk opens the latest ANSEM report)
    3. the `pause` explorer link from step 2
    4. `http://localhost:3000/certificate/<LOT>`
-   5. https://uiriamuzu.github.io/fair-exit-desk/live/
+   5. https://uiriamuzu.github.io/netback-desk/live/
    6. http://localhost:3000/ (for the devnet seller flow)
 5. Use a 1280-pixel-wide browser window and zoom to 110%.
 6. Before recording, read the ANSEM $1M row on the hosted desk and say those numbers. The figures below are from the 6 December 2026 23:46 UTC snapshot and change every six hours.
@@ -25,7 +25,7 @@
 
 Point at the **ANSEM** row.
 
-> "In November, ANSEM fell 32% in two hours. The biggest seller dumped 6.1 million tokens straight into the pool and got $121,000. Quoted prices are not what a large holder receives. Fair-Exit Desk prices the exit honestly and gives sellers an auction instead of a dump."
+> "In November, ANSEM fell 32% in two hours. The biggest seller dumped 6.1 million tokens straight into the pool and got $121,000. Quoted prices are not what a large holder receives. Netback Desk prices the exit honestly and gives sellers an auction instead of a dump."
 
 Scroll briefly to **Caveats**.
 
@@ -89,12 +89,12 @@ Click **Onchain lot & report hash ↗** and show the hash on the explorer.
 
 On the live page, connect a devnet wallet and click **Claim 100 test USDC**, then **Open live lot**.
 
-> "Judges can join this live auction right now with free test USDC. Fair-Exit Desk: honest depth, a sealed-bid exit, and a certificate anyone can verify."
+> "Judges can join this live auction right now with free test USDC. Netback Desk: honest depth, a sealed-bid exit, and a certificate anyone can verify."
 
 ## Shot list fallback
 
 If devnet is slow while recording, use these settled examples:
 
-- Settled certificate: https://uiriamuzu.github.io/fair-exit-desk/view-certificate/?lot=AbVhUN4Yt9aUqCrsqQ8wGXSTG58RAtsW14JNNWAFDbCc
+- Settled certificate: https://uiriamuzu.github.io/netback-desk/view-certificate/?lot=AbVhUN4Yt9aUqCrsqQ8wGXSTG58RAtsW14JNNWAFDbCc
 - Pause transaction from an earlier run: https://explorer.solana.com/tx/1bshZGFrYh9j64qMaPaZRQW4S1X6dS86BhJpuDqAbzTU69du2ngg4eUWip5JyRh3Xxz7zNbYsWVgX4M1Hfb2X4M?cluster=devnet
 - Settlement with memo: https://explorer.solana.com/tx/4ur91RWefzb1vJGMYYSrriQBH2M7dYC7gGc5ECCruv1XhEmfPwE8JTwedYtyc8yse6ePR4geFFS1AinAbPdCnkKj?cluster=devnet

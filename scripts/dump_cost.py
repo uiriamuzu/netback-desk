@@ -2,7 +2,7 @@
 """
 dump_cost.py — measure what a large sell into a thin Solana pool actually cost the seller.
 
-Feeds the Fair-Exit Desk case studies. Uses the CoinGecko Pro API (Analyst plan).
+Feeds the Netback Desk case studies. Uses the CoinGecko Pro API (Analyst plan).
 
 Usage:
   Start the local CoinGecko proxy with pnpm api.

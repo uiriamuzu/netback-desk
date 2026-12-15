@@ -26,7 +26,7 @@ export default function Desk({ Component, pageProps }: AppProps) {
       <WalletProvider wallets={wallets} autoConnect>
         <WalletModalProvider>
           <Head>
-            <title>Fair-Exit Desk · Block auctions</title>
+            <title>Netback Desk · Block auctions</title>
             <meta
               name="viewport"
               content="width=device-width,initial-scale=1"
@@ -34,7 +34,7 @@ export default function Desk({ Component, pageProps }: AppProps) {
           </Head>
           <header>
             <Link href="/" className="brand">
-              <span aria-hidden="true">≋</span> Fair-Exit Desk
+              <span aria-hidden="true">≋</span> Netback Desk
             </Link>
             <nav>
               <Link href="/">Auction desk</Link>

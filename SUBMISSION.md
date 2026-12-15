@@ -1,10 +1,10 @@
 # Superteam submission answers
 
-Ready to paste. Links: hosted desk https://uiriamuzu.github.io/fair-exit-desk/ · source https://github.com/uiriamuzu/fair-exit-desk · devnet programs are listed in [README](README.md#solana-programs-devnet).
+Ready to paste. Links: hosted desk https://uiriamuzu.github.io/netback-desk/ · source https://github.com/uiriamuzu/netback-desk · devnet programs are listed in [README](README.md#solana-programs-devnet).
 
 ## Project name and one-line pitch
 
-**Fair-Exit Desk**: price a large Solana token sale against real pool depth, then sell it through a guarded sealed-bid auction that settles with a verifiable certificate.
+**Netback Desk**: price a large Solana token sale against real pool depth, then sell it through a guarded sealed-bid auction that settles with a verifiable certificate.
 
 ## What role does CoinGecko API play?
 
@@ -26,7 +26,7 @@ Each pool is admitted or rejected with a stated reason, and the seller sees ever
 Three Anchor programs run on devnet:
 
 1. **Depth feed** (`5o62YZXBhizBKaHFKzBtbFdVhZRrqpT2wLUWbwfrE4Kf`) holds, per mint, a keeper-posted price band, depth at 1%, 2% and 5% slippage, health and an inputs hash. Any program can CPI into `check_price` or `price_status`. It reads the live pool account (the demo constant-product pool, Raydium CLMM or Orca Whirlpool) and refuses a price outside the band or a stale feed. This part is reusable infrastructure.
-2. **Fair-Exit auction** (`E9rRvnxncXEwwd1TZFfYyehHrzN4gAxGqkwpBDuheDnu`) escrows the seller's tokens and bidders' USDC deposits in PDAs. It runs salted commit-reveal bidding (up to 22 bids, the most that fit one legacy clearing transaction, enforced onchain) and checks the live pool through the Depth feed at creation and clearing. If the pool leaves its band, anyone can call the guard to pause the lot. It resumes with its remaining time preserved once the pool is back inside the band. Clearing is uniform-price with partial fills. Settlement writes the SHA-256 of the result report to the lot account and an SPL Memo, so anyone can verify the downloadable certificate.
+2. **Netback auction** (`E9rRvnxncXEwwd1TZFfYyehHrzN4gAxGqkwpBDuheDnu`) escrows the seller's tokens and bidders' USDC deposits in PDAs. It runs salted commit-reveal bidding (up to 22 bids, the most that fit one legacy clearing transaction, enforced onchain) and checks the live pool through the Depth feed at creation and clearing. If the pool leaves its band, anyone can call the guard to pause the lot. It resumes with its remaining time preserved once the pool is back inside the band. Clearing is uniform-price with partial fills. Settlement writes the SHA-256 of the result report to the lot account and an SPL Memo, so anyone can verify the downloadable certificate.
 3. **Demo pool** (`5jEiy6jiQ46J58xA1JM3sE5JrAEKfgpugjMJNTEoHSK6`) is a real SPL constant-product pool used to move the price in the demo. It also provides a once-per-wallet test-USDC faucet so judges can join the live auction with their own wallet.
 
 `pnpm demo --judge` runs the whole lifecycle with a throwaway wallet and no secrets: create, bid, guard pause, resume, clear, settle and certificate.

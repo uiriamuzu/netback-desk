@@ -1,5 +1,5 @@
 {
-  "name": "fair-exit-desk",
+  "name": "netback-desk",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@10.32.1",

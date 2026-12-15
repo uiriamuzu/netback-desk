@@ -1,12 +1,12 @@
-# Fair-Exit Desk
+# Netback Desk
 
 **Price a large Solana token sale against real pool depth, then sell it through a guarded sealed-bid auction that settles with a verifiable certificate.**
 
-**Hosted desk:** https://uiriamuzu.github.io/fair-exit-desk/ — see what a $100k or $1M sale of 15 long-tail Solana tokens loses right now (refreshed every six hours from CoinGecko onchain data and Jupiter), open each token's full pricing audit trail, browse a settled devnet auction, and join the live demo auction with free test USDC.
+**Hosted desk:** https://uiriamuzu.github.io/netback-desk/ — see what a $100k or $1M sale of 15 long-tail Solana tokens loses right now (refreshed every six hours from CoinGecko onchain data and Jupiter), open each token's full pricing audit trail, browse a settled devnet auction, and join the live demo auction with free test USDC.
 
-**Source:** https://github.com/uiriamuzu/fair-exit-desk
+**Source:** https://github.com/uiriamuzu/netback-desk
 
-**On Seeker:** [Fair-Exit Pocket](https://github.com/uiriamuzu/fair-exit-pocket) is the native Android companion. It runs an exit check on your own wallet from the desk's published reports and Jupiter quotes, and joins the live auction with Mobile Wallet Adapter.
+**On Seeker:** [Netback Pocket](https://github.com/uiriamuzu/netback-pocket) is the native Android companion. It runs an exit check on your own wallet from the desk's published reports and Jupiter quotes, and joins the live auction with Mobile Wallet Adapter.
 
 | Exit report (ANSEM, best route vs vetted pools) | What a $100k / $1M sale loses now |
 | --- | --- |
@@ -41,7 +41,7 @@ flowchart LR
   end
   subgraph Solana devnet
     Keeper -->|derived band, depth, health, inputs hash| Feed[Depth feed program]
-    Auction[Fair-Exit auction program] -->|CPI: live pool inside band?| Feed
+    Auction[Netback auction program] -->|CPI: live pool inside band?| Feed
     Pool[Pool account] --> Feed
     Auction -->|settle + SPL Memo| Cert[Report hash]
   end
@@ -64,8 +64,8 @@ The **Depth feed** is reusable infrastructure. Any Solana program can CPI into i
 Requires Node 20.19+, Git and pnpm 10 (`corepack enable` installs pnpm). These commands work the same in bash, zsh, PowerShell and cmd:
 
 ```sh
-git clone https://github.com/uiriamuzu/fair-exit-desk.git
-cd fair-exit-desk
+git clone https://github.com/uiriamuzu/netback-desk.git
+cd netback-desk
 pnpm install --frozen-lockfile
 pnpm demo --judge
 pnpm web
@@ -114,7 +114,7 @@ The data decides which pools are trustworthy and what reference price applies. E
 ## How Solana is used
 
 - **Mainnet, read-only:** the depth engine reads pool vaults, Whirlpool and Raydium CLMM tick arrays and Meteora DLMM bins at one slot through Solana RPC, and Jupiter quotes the same exact token amount for a market-wide best route.
-- **Devnet, three Anchor programs:** a reusable Depth feed that other programs can CPI into, the sealed-bid Fair-Exit auction, and a demo pool with a test-USDC faucet. Settlement writes the report hash to the lot account and an SPL Memo.
+- **Devnet, three Anchor programs:** a reusable Depth feed that other programs can CPI into, the sealed-bid Netback auction, and a demo pool with a test-USDC faucet. Settlement writes the report hash to the lot account and an SPL Memo.
 - **Wallets:** the desk connects any Wallet Standard wallet to create lots, commit, reveal and claim.
 
 ### Solana programs (devnet)
@@ -122,14 +122,14 @@ The data decides which pools are trustworthy and what reference price applies. E
 | Program | ID |
 | --- | --- |
 | Depth feed | [`5o62YZXBhizBKaHFKzBtbFdVhZRrqpT2wLUWbwfrE4Kf`](https://explorer.solana.com/address/5o62YZXBhizBKaHFKzBtbFdVhZRrqpT2wLUWbwfrE4Kf?cluster=devnet) |
-| Fair-Exit auction | [`E9rRvnxncXEwwd1TZFfYyehHrzN4gAxGqkwpBDuheDnu`](https://explorer.solana.com/address/E9rRvnxncXEwwd1TZFfYyehHrzN4gAxGqkwpBDuheDnu?cluster=devnet) |
+| Netback auction | [`E9rRvnxncXEwwd1TZFfYyehHrzN4gAxGqkwpBDuheDnu`](https://explorer.solana.com/address/E9rRvnxncXEwwd1TZFfYyehHrzN4gAxGqkwpBDuheDnu?cluster=devnet) |
 | Demo pool and test-USDC faucet | [`5jEiy6jiQ46J58xA1JM3sE5JrAEKfgpugjMJNTEoHSK6`](https://explorer.solana.com/address/5jEiy6jiQ46J58xA1JM3sE5JrAEKfgpugjMJNTEoHSK6?cluster=devnet) |
 
 - **Depth feed** stores, per mint, a Q64 spot, a risk band, depth at 1%, 2% and 5% slippage, health and an inputs hash. Its `check_price` CPI reads the live pool account and fails or reports when the price is outside the band or the feed is stale. It decodes the demo constant-product pool, Raydium CLMM and Orca Whirlpool layouts.
-- **Fair-Exit auction** handles lot escrow, salted commit and reveal, uniform-price clearing with partial fills and forfeit of unrevealed deposits, guard pause and resume, and settlement with the report hash. `MAX_BIDS = 22` is enforced in `commit_bid`. 22 bids with four feed pools serialize to 1,207 bytes, and 23 would need 1,240 bytes against the 1,232-byte legacy limit (`node scripts/clear-size.cjs`).
+- **Netback auction** handles lot escrow, salted commit and reveal, uniform-price clearing with partial fills and forfeit of unrevealed deposits, guard pause and resume, and settlement with the report hash. `MAX_BIDS = 22` is enforced in `commit_bid`. 22 bids with four feed pools serialize to 1,207 bytes, and 23 would need 1,240 bytes against the 1,232-byte legacy limit (`node scripts/clear-size.cjs`).
 - **Demo pool** is a real SPL constant-product pool used to move the price in the demo. It also provides a once-per-wallet `claim_test_quote` faucet for a mint that has opted in by assigning its mint authority to the faucet PDA.
 
-Settled example: lot [`AbVhUN4Yt9aUqCrsqQ8wGXSTG58RAtsW14JNNWAFDbCc`](https://explorer.solana.com/address/AbVhUN4Yt9aUqCrsqQ8wGXSTG58RAtsW14JNNWAFDbCc?cluster=devnet) ([certificate](https://uiriamuzu.github.io/fair-exit-desk/view-certificate/?lot=AbVhUN4Yt9aUqCrsqQ8wGXSTG58RAtsW14JNNWAFDbCc)).
+Settled example: lot [`AbVhUN4Yt9aUqCrsqQ8wGXSTG58RAtsW14JNNWAFDbCc`](https://explorer.solana.com/address/AbVhUN4Yt9aUqCrsqQ8wGXSTG58RAtsW14JNNWAFDbCc?cluster=devnet) ([certificate](https://uiriamuzu.github.io/netback-desk/view-certificate/?lot=AbVhUN4Yt9aUqCrsqQ8wGXSTG58RAtsW14JNNWAFDbCc)).
 
 ## Mainnet depth cross-check
 
@@ -173,7 +173,7 @@ Building the programs for devnet requires Agave 4.4 and `bash scripts/build-sbf.
 - **Noir Stealth Auctions design**: the sealed-bid, commit-then-reveal reference credited in the build brief.
 - **Metaplex Genesis launch auctions** ([uniform-price auction](https://www.metaplex.com/docs/smart-contracts/genesis/uniform-price-auction)): uniform-price bidding for primary token launches.
 
-Fair-Exit applies uniform clearing to a holder's **secondary** sale and sets the reserve from an executable pool curve, not a quoted price. It checks the **live pool** against a reusable onchain Depth feed before accepting and clearing the lot, and pauses if the market moves. The settlement memo binds the pricing inputs and results to a downloadable, verifiable report.
+Netback applies uniform clearing to a holder's **secondary** sale and sets the reserve from an executable pool curve, not a quoted price. It checks the **live pool** against a reusable onchain Depth feed before accepting and clearing the lot, and pauses if the market moves. The settlement memo binds the pricing inputs and results to a downloadable, verifiable report.
 
 ## Licence and data use
 

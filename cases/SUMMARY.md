@@ -1,4 +1,4 @@
-# Fair-Exit Desk case studies
+# Netback Desk case studies
 
 The top seller is the wallet with the highest recorded USD proceeds from selling the token in the listed pool and window. Loss is the value of its tokens at the pre-event price minus its actual proceeds. A negative loss means the wallet received more than that benchmark.
 
